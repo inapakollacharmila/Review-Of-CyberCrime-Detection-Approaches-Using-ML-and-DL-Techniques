@@ -1,0 +1,251 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Securex - Admin Dashboard</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet"> 
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+    <!-- Additional CSS for the form and result styling -->
+    <style>
+        .form-container {
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(223, 15, 15, 0.893);
+            max-width: 600px;
+        }
+
+        .form-container h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #0056b3;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: #333333;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #0056b3;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        .result-container {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .result-container p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .result-container a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .result-container a:hover {
+            background-color: #218838;
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0 px-4 px-lg-5">
+        <a href="index.html" class="navbar-brand d-flex align-items-center">
+            <h2 class="m-0 text-primary">Securex</h2>
+        </a>
+        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav mx-0 mx-lg-auto bg-white">
+                <a href="{% url 'dashboard' %}" class="nav-item nav-link active" style="font-size: 1.25rem;">DASHBOARD</a>
+                <a href="{% url 'prediction' %}" class="nav-item nav-link" style="font-size: 1.25rem;">PREDICTION</a>
+                <a href="{% url 'index' %}" class="nav-item nav-link" style="font-size: 1.25rem;">LOGOUT</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Dashboard Content Start -->
+    <div class="container-fluid p-0 pb-5">
+        <div class="owl-carousel header-carousel position-relative">
+            <div class="owl-carousel-item position-relative">
+                <img class="img-fluid" src="{% static 'img/carousel-1.jpg' %}" alt="">
+                <div class="carousel-inner">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <h1 style="color: red;">Input Data for Prediction</h1>
+                            <div class="form-container">
+                                <form method="POST" action="">
+                                    {% csrf_token %}
+                                    <div class="form-group">
+                                        <label for="duration">Duration</label>
+                                        <input type="text" id="duration" name="Duration" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="protocol">Protocol</label>
+                                        <select id="protocol" name="Protocol" required>
+                                            <option value="ICMP">ICMP</option>
+                                            <option value="TCP">TCP</option>
+                                            <option value="UDP">UDP</option>
+                                            <!-- Add more protocols as needed -->
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="source_ip">Source IP</label>
+                                        <input type="text" id="source_ip" name="SourceIP" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="destination_ip">Destination IP</label>
+                                        <input type="text" id="destination_ip" name="DestinationIP" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="source_port">Source Port</label>
+                                        <input type="text" id="source_port" name="SourcePort" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="destination_port">Destination Port</label>
+                                        <input type="text" id="destination_port" name="DestinationPort" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="packet_count">Packet Count</label>
+                                        <input type="text" id="packet_count" name="PacketCount" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="byte_count">Byte Count</label>
+                                        <input type="text" id="byte_count" name="ByteCount" required>
+                                    </div>
+                                    <button type="submit">Get Prediction</button>
+                                </form>
+                                
+                            {% if prediction_label %}
+                            <div class="result-container">
+                                <h2>Prediction Result</h2>
+                                <p><strong>Prediction Label:</strong> {{ prediction_label }}</p>
+                                <p><strong style="color: #000000;">Probability of 'Normal':</strong> {{ normal_probability }}</p>
+                                <p><strong style="color: #000000;">Probability of 'Attack':</strong> {{ attack_probability }}</p>
+                                <a href="/" class="btn">Go Back</a>
+                            </div>
+                            {% endif %}
+                            </div>
+
+                            {% if prediction_label %}
+                            <div class="result-container">
+                                <h2>Prediction Result</h2>
+                                <p><strong>Prediction Label:</strong> {{ prediction_label }}</p>
+                                <p><strong style="color: #000000;">Probability of 'Normal':</strong> {{ normal_probability }}</p>
+                                <p><strong style="color: #000000;">Probability of 'Attack':</strong> {{ attack_probability }}</p>
+                                <a href="/" class="btn">Go Back</a>
+                            </div>
+                            {% endif %}
+                            
+                        </div></div></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Dashboard Content End -->
+
+    
+
+    
+
+    
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'lib/isotope/isotope.pkgd.min.js' %}"></script>
+    <script src="{% static 'lib/lightbox/js/lightbox.min.js' %}"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+
+</html>
